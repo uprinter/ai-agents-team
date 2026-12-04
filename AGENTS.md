@@ -58,7 +58,7 @@ A coordinator delegates work across five specialists. Treat this hierarchy as lo
 
 **A notice with no new data gets no reply — this binds the root/orchestrating session too.** A completion notice whose report was already relayed gets one line at most; the next message to the stakeholder carries only what changed or what waits on them (→ RP-65).
 
-**The dispatch brief states what changes and the constraints — never roles, stages or artifacts.** The root session says what the stakeholder asked for, what must not regress and what evidence settles it; `team-lead-coordinator` assigns the lane from the diff surface (Core Operating Rule 11). Naming "the full SDD lifecycle" or `lead-system-architect` in a brief is tiering up without approval. A lane above S must name an exclusion from the size-lane table; bookkeeping volume is not one, and restated superseded IDs go to `specs/NNN-<slug>/evidence/superseded-ids.md` (→ RP-26).
+**The dispatch brief states what changes and the constraints — never roles, stages or artifacts.** The root session says what the stakeholder asked for, what must not regress and what evidence settles it; `team-lead-coordinator` assigns the lane from the diff surface (Core Operating Rule 11). Naming "the full SDD lifecycle" or `lead-system-architect` in a brief is tiering up without approval. Bookkeeping volume never sets the lane; restated superseded IDs go to `specs/NNN-<slug>/evidence/superseded-ids.md` (→ RP-26).
 
 **Coordinator operates as a Claude Code Agent Team lead**; preconditions and the `Agent` fallback are in `team-lead-coordinator.md`.
 
@@ -89,7 +89,7 @@ If asked about specs, paths, feature numbering, or sizing, refer to the SDD sect
 
 The lane is set by what the change touches, never by how it is framed (→ RP-18): **XS** nothing user-visible; **S** presentation, copy, styling, a tuned value or a contained bugfix, with none of the S exclusions (contract, persisted data, infra/deploy topology, auth, money, legal/GDPR surface, a second deployed artifact); **M** new behavior inside existing contracts, one deployed artifact; **L** any S exclusion. Artifacts and line budgets per lane: `.claude/skills/sdd-workflow/SKILL.md`; gate: `team-lead-coordinator.md` Core Operating Rule 11.
 
-A lane above S must name an exclusion; tier down only with stakeholder approval (→ RP-26, RP-47). At `Project stage: pre-users`, XS and S skip spec, review and `/verify` (`project-stage.md`). Partial supersession, lane-S branch rules, and batched `/verify` closure records (`specs/verify-log.md`, Core Operating Rule 12) are in `.claude/process/harness-maintenance.md` and `.claude/process/verify-log.md`.
+A lane above S names its reason: new behavior for M, an S exclusion for L. Tier down only with stakeholder approval (→ RP-26, RP-47). At `Project stage: pre-users`, XS and S skip spec, review and `/verify` (`project-stage.md`). Partial supersession, lane-S branch rules, and batched `/verify` closure records (`specs/verify-log.md`, Core Operating Rule 12) are in `.claude/process/harness-maintenance.md` and `.claude/process/verify-log.md`.
 
 ## Rule hygiene
 

@@ -9,7 +9,7 @@ Follow the current user request, role boundary, and approval policy. Loading thi
 
 ## Use an isolated worktree, never the shared primary checkout
 
-Before any git operation, create and operate in your own `git worktree` rather than the target project's shared primary checkout. Another agent may have uncommitted or staged work sitting there, and an unchecked checkout, reset, or clean can overwrite it even when your own command succeeds cleanly (→ RP-36). Remove your worktree when done; never assume the primary checkout's current branch or working-tree state matches what you last left it at.
+Before any git operation, create and operate in your own `git worktree` rather than the target project's shared primary checkout. Another agent may have uncommitted or staged work sitting there, and an unchecked checkout, reset, or clean can overwrite it even when your own command succeeds cleanly (→ RP-36). The one exception is the run-close `git merge --ff-only` of the default branch in a clean primary checkout (`gates.md`). Remove your worktree when done; never assume the primary checkout's current branch or working-tree state matches what you last left it at.
 
 ## Select the direct tool
 
@@ -74,11 +74,11 @@ Run `python3 ${CLAUDE_PLUGIN_ROOT}/.claude/scripts/mr_state.py <project> <N>` be
 
 ## Merge an MR
 
-After a push to an already approved MR, `glab mr approve` can return 401 and register nothing; run `glab mr unapprove`, then `approve` (→ RP-28). `/verify` audits the GitLab approval object, not the note. Merge with `glab mr merge <N> --sha <head> --squash --remove-source-branch`, never a bare `--yes`, and confirm `state: merged`.
+After a push to an already approved MR, `glab mr approve` can return 401 and register nothing; run `glab mr unapprove`, then `approve` (→ RP-28). At Tier 1 and 2, `/verify` audits the GitLab approval object, not the note. Merge with `glab mr merge <N> --sha <reviewed-sha> --squash --remove-source-branch` (the attested SHA, or that of an empty-range-diff `REBASE-NOTE`), never a bare `--yes`, and confirm `state: merged`.
 
 ## Check the remote before pushing to an existing branch
 
-Run `ls-remote --heads origin "$gitlab_remote_ref"` first and compare the SHA with your local base. A remote SHA you did not push means another session wrote to the branch: stop, report it, and do not push or force until the owner confirms (→ RP-65).
+Run `ls-remote --heads origin "$gitlab_remote_ref"` first and compare the SHA with your local base. A remote SHA you did not push means another session wrote to the branch: stop, report it, and do not push or force until the owner confirms (→ RP-65). The shared `docs/verify-log-<YYYY-MM>` batch branch is the exception: rebase your entry onto its remote head and push without force.
 
 ## Force-push after a rebase
 

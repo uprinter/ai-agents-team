@@ -54,7 +54,7 @@ Process, otherwise identical to full supersession: `/specify` stage, `supersedes
 
 **`/cancel` — withdrawing an in-flight feature**
 
-1. `team-lead-coordinator` updates `spec.md` `status:` to `Withdrawn` and adds a `withdrawn_reason:` line in the frontmatter.
+1. `team-lead-coordinator` updates `spec.md` `status:` to `Withdrawn` and adds a `withdrawn_reason:` line in the frontmatter; a spec already on `main` changes only through the Tier-0 MR of Core Operating Rule 12.
 2. Prepend a `## VOID — withdrawn <date>` header to both `plan.md` and `tasks.md`.
 3. Move the entire `specs/NNN-<slug>/` directory to `specs/archive/<year>/` in a single commit.
 4. The feature branch may then be deleted; the archived spec directory must not be.

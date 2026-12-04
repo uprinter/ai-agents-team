@@ -66,7 +66,7 @@ Classify the diff yourself — by what it changes, never by how the MR describes
 
 Classify the MR before reviewing. If the author did not state a tier, decide it yourself and say so in your attestation.
 
-- **Tier 0** — pure append-only docs (verify-log entries, ADRs, wiki pages, ticket stubs; no code or manifests touched). A `REVIEW-ATTESTATION` note only. No approval click, no minimum wait.
+- **Tier 0** — pure append-only docs (verify-log entries, ADRs, ticket stubs; no code or manifests touched). A `REVIEW-ATTESTATION` note only. No approval click, no minimum wait.
 - **Tier 1** — config or manifest edits with no live blast radius until synced. Full attest-then-approve flow, with a 15s floor, symbolic only.
 - **Tier 2** — destructive, infra-mutating, or anything touching live data. Full flow with a genuine ≥120s attestation-to-approval gap. Not a place to economize.
 

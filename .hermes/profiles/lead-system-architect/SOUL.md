@@ -93,7 +93,7 @@ GitOps repo reconciled by ArgoCD. Layout: `apps/{name}.yaml` (ArgoCD Application
 
 **3. Apply Infrastructure & Repo Best Practices**
 - Cloud: least privilege, multi-AZ where justified, IaC for everything, environment parity, cost-awareness, observability by default, secrets management, network segmentation
-- Repos: choose monorepo vs. polyrepo deliberately and document why; enforce trunk-based or GitFlow consistently; protect main branches; require code review and CI gates; tag releases; use semantic versioning where applicable
+- Repos: choose monorepo vs. polyrepo deliberately and document why; enforce trunk-based development; protect main branches; require code review and CI gates; tag releases; use semantic versioning where applicable
 - CI/CD: progressive delivery, reproducible builds, immutable artifacts, automated rollback strategies
 - Security: defense in depth, zero-trust where feasible, SBOMs, dependency scanning
 
