@@ -8,12 +8,12 @@ A decision is **ask** only when it has a long-term, visible consequence. The ask
 
 | Ask (Tier B) | Decide yourself (Tier A) |
 |---|---|
-| a contract, API, or data shape another artifact consumes | wording, naming, formatting, comments, documentation text |
+| a contract, API, or data shape another artifact consumes | wording (not content under the founder's name or brand), naming, formatting, comments, documentation text |
 | persisted data or a schema | styling, layout, a tuned value with no persisted effect |
 | infra or deploy topology, project settings | test data, fixture shape, test naming |
 | auth, secrets, money, legal or GDPR surface | which of two equivalent tools, commands, or orderings to use |
 | anything deleted, force-pushed, or otherwise irreversible | what evidence to cite and how to record a deviation |
-| content that goes live under the founder's name or brand | accepting a check deviation that changed no shipped artifact and no persisted state |
+| content that goes live under the founder's name or brand | accepting a check deviation that changed no shipped artifact and no persisted state, outside the `gates:` line |
 | scope: adding, dropping, or tiering down a requested feature | one more retry, one more probe, one more read of a log |
 | a choice the founder explicitly reserved, such as the render sheet of a new or changed icon, layout or control (`gates.md`, → RP-75) | any choice that one MR can reverse without a trace outside the repo |
 
@@ -41,7 +41,7 @@ Four operations stay blocked for agents even with an allow rule: `git push --for
 
 ## 1c. Merging an MR
 
-After a passing `REVIEW-ATTESTATION` the coordinator starts the second-instance review without asking who reviews. When the reviewer approves and CI is green, the author merges SHA-pinned and the close message reports the merge. The founder is not asked to approve or merge, except to look at a new user-visible element running locally before merge (→ RP-73), and except an IaC/manifest MR, whose merge `devops-infra-expert` asks for per action (→ RP-96); a refusal by the permission classifier is a blocker under §1b (→ RP-72).
+After a passing `REVIEW-ATTESTATION` the coordinator starts the second-instance review without asking who reviews. When the reviewer approves and CI is green, the author merges SHA-pinned and the close message reports the merge. The founder is not asked to approve or merge, except to look at a new user-visible element running locally before merge (→ RP-73), and except an IaC/manifest MR, whose approval and merge `devops-infra-expert` asks for per action (→ RP-96); a refusal by the permission classifier is a blocker under §1b (→ RP-72).
 
 A bot-authored dependency MR (branch `renovate/*`, only bot commits) gets one domain-matched reviewer instance, `code-reviewer` for application code or `devops-infra-expert` for IaC, manifests and CI, which posts a `REVIEW-ATTESTATION` and never approves or merges; the founder approves and merges, and an agent commit on that branch returns the MR to the normal lifecycle. This replaces "the author merges" for MRs whose author is a bot; `/verify` checks an attestation on the merged head and no agent commit on the branch (→ RP-105).
 

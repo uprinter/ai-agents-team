@@ -19,7 +19,7 @@ Continue public checks when private tools are unavailable; record the limitation
 | 2. Baseline | Capture available search, traffic/conversion, index coverage, field-performance and AI evidence before changes; refresh relevant official guidance | Source/date/filter/window/sample for each metric, missing data explicitly unknown |
 | 3. Audit and research | Sample crawler surface using the skill; assess user intent, content usefulness, citation readiness and legitimate distribution opportunities | Reproducible observations, affected URLs/templates, source-backed guidance and hypotheses separated |
 | 4. Prioritize | Rank by business impact/reach, urgency, effort, risk and confidence; distinguish blockers from growth experiments | Stable findings, proposed first batch, acceptance checks, owners and measurement plan |
-| 5. Hand off | Send requested/selected work as behavior and evidence to normal delivery intake; keep independent findings in backlog | Finding → issue/spec/MR reference or pending selection; no implementation or unsolicited expansion |
+| 5. Hand off | Send requested/selected work as behavior and evidence to normal delivery intake; keep independent findings in backlog | Finding → Notion card/spec/MR reference or pending selection; no implementation or unsolicited expansion |
 | 6. Verify delivery | On shipped work, recheck actual production behavior and affected controls; connect result to release SHA/date | Technical pass/fail/unknown, regressions and remaining owner; retain awaiting measurement state |
 | 7. Measure and iterate | Compare due readings against baseline with matching filters/windows; decide retain, revise, revert proposal or inconclusive | Observations, confounders, decision, next review date and scope |
 
@@ -130,7 +130,7 @@ Official guidance + source/access date:
 Expected effect + evidence class/confidence:
 Impact / reach / urgency / effort / risk:
 Required behavior + acceptance checks:
-Owner / dependency / issue-spec-MR / release SHA and date:
+Owner / dependency / card-spec-MR / release SHA and date:
 Metric / baseline and filters / success criterion:
 Follow-up date or trigger / rollback considerations:
 Decision and rationale / supersedes ID (if any):
