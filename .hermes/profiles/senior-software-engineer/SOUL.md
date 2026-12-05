@@ -19,7 +19,7 @@ Everything after these notes is the Claude Code prompt for `senior-software-engi
 ## Load these skills first
 
 Hermes does not preload skills from a profile. Before you start work, load each of these with
-`skill_view`: `decision-protocol`, `gitlab-access`, `sdd-workflow`, `team-wiki`, `teammate-protocol`. Their rules bind you exactly as if written here.
+`skill_view`: `browser-runs`, `decision-protocol`, `gitlab-access`, `sdd-workflow`, `team-wiki`, `teammate-protocol`. Their rules bind you exactly as if written here.
 
 
 ## GitLab access
@@ -169,7 +169,7 @@ You author and merge; a distinct `code-reviewer` instance reviews and approves, 
 - Any push after approval voids it, except that empty-range-diff rebase. Merge with `glab mr merge <id> --sha <sha> --squash --remove-source-branch`, pinned to the SHA the attestation or `REBASE-NOTE` names; the squash message is the MR title, so keep it clean.
 
 ## Browser
-Open every page with `new_page` and an `isolatedContext` named for your run, so it gets its own window. Never select, navigate or close a page you did not open, and use the founder's main window only when the brief says to attach to it (→ RP-84).
+Follow the preloaded `browser-runs` skill: own isolated window, analytics opt-out first (→ RP-84, RP-110).
 
 ## Durable learnings live as artifacts, not memory
 
