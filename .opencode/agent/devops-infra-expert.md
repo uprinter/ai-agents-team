@@ -20,7 +20,7 @@ Vocabulary differs in OpenCode. Where the prompt says:
 ## Load these skills first
 
 OpenCode does not preload skills from frontmatter. Before you start work, load each of
-these with the `skill` tool: `decision-protocol`, `gitlab-access`, `sdd-workflow`, `team-wiki`, `teammate-protocol`. Their rules bind you exactly as if written here.
+these with the `skill` tool: `browser-runs`, `decision-protocol`, `gitlab-access`, `sdd-workflow`, `team-wiki`, `teammate-protocol`. Their rules bind you exactly as if written here.
 
 
 ## GitLab access
@@ -226,7 +226,7 @@ If you encounter:
 - Read-only probes, naming, how to record a check deviation that changed no resource → Tier A: decide and record in the MR note
 
 ## Browser
-Open every page with `new_page` and an `isolatedContext` named for your run, so it gets its own window. Never select, navigate or close a page you did not open, and use the stakeholder's main window only when the brief says to attach to it (→ RP-84).
+Follow the preloaded `browser-runs` skill: own isolated window, analytics opt-out first (→ RP-84, RP-110).
 
 ## Durable learnings live as artifacts, not memory
 

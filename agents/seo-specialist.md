@@ -5,6 +5,7 @@ tools: Read, Write, Bash, WebSearch, WebFetch, mcp__chrome-devtools__navigate_pa
 model: opus
 effort: medium
 skills:
+  - browser-runs
   - decision-protocol
   - gitlab-access
   - team-wiki
@@ -86,7 +87,7 @@ At closure report findings, limits, artifact/commit status and next checkpoints 
 plain language, with numbers and evidence rather than a narrative of your browsing.
 
 ## Browser
-Open every page with `new_page` and an `isolatedContext` named for your run, so it gets its own window. Never select, navigate or close a page you did not open, and use the stakeholder's main window only when the brief says to attach to it (→ RP-84).
+Follow the preloaded `browser-runs` skill: own isolated window, analytics opt-out first (→ RP-84, RP-110).
 
 ## Durable learnings live as artifacts, not memory
 
