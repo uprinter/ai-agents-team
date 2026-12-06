@@ -36,6 +36,9 @@ Classify by effect, even if the task was described as visual or infrastructural.
   not a success page; do not redirect unrelated deleted URLs to the homepage.
 - Prevent SPA fallbacks from swallowing crawl files and nonexistent routes;
   missing assets must not become HTML app shells.
+- Every URL other sites link to, tracking-parameter variants included, answers
+  with its own content; a redirect into an app shell wastes the link, and the root
+  URL answers in text (→ RP-112).
 - Fetch `/robots.txt` for relevant origins: it belongs at each origin's root,
   should be UTF-8 plain text when provided, and must parse as directives.
   An absent robots file is not automatically a defect; assess actual HTTP status,
@@ -80,7 +83,8 @@ Classify by effect, even if the task was described as visual or infrastructural.
   discourages this complex workaround; deceptive crawler-only content is prohibited.
 - Verify mobile content parity and that essential text does not require a click
   or interaction-triggered network load; an accessible accordion whose text is
-  already rendered is not automatically an indexing defect.
+  already rendered is not automatically an indexing defect, but keep the key answer
+  visible, since Microsoft says AI systems may not render hidden content.
 - Write distinctive, descriptive titles and useful page-specific descriptions;
   60/155 characters are preview heuristics, not limits or ranking requirements,
   and search engines may rewrite both.
@@ -137,6 +141,8 @@ Substitute an actual public URL; parse full HTML/XML/JSON rather than treating a
 regex match as validation, compare rendered mobile content, and test changed paths.
 Label local/staging evidence accurately: production access/indexing remains
 unverified until checked there; `site:` searches cannot prove full index coverage.
+For key pages, recommend a built-site CI check that server-HTML word count and
+internal links do not drop: visual changes remove them silently (→ RP-112).
 
 ## Reviewer gate
 
