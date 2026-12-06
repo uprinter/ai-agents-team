@@ -36,9 +36,18 @@ Use the same finding IDs on later runs; do not recommend pending work again as n
   for the repo's GSC helper use the absolute config-repo path and inspect its usage.
   Distinguish indexed inspection results from live fetch tests; `site:` queries
   alone do not establish index coverage or absence.
+- Read the index state of key URLs from URL Inspection: the Pages report, the
+  sitemap "indexed" count and the Links report can lag or contradict it. Confirm
+  indexing in Google, Bing and Brave separately (Claude retrieves through Brave);
+  ChatGPT and Perplexity are observable only through the panel (→ RP-112).
 - Search baseline: page/query, branded versus nonbranded, country/device, clicks,
   impressions, CTR, average position and business conversions where available;
   retain filters, window, extraction date, property scope and privacy omissions.
+  Split branded from nonbranded with a regex on the product name, since the
+  built-in branded filter needs volume a new site lacks, and read Pages as well as
+  Queries because many queries are anonymized.
+- Recurring readings run on a schedule with credentials that do not expire silently
+  and flag a drop in indexed key URLs; a lapsed reading is itself a finding (→ RP-112).
 - Use a comparable 28-day window by default when enough history exists; adapt to
   volume and seasonality rather than manufacture statistics for a new site.
   Performance uses field p75 with URL/origin and device scope; lab metrics stay separate.
@@ -50,6 +59,10 @@ Use the same finding IDs on later runs; do not recommend pending work again as n
   only favorable ones, and keep changed panels separate from historical comparisons.
   One run per question is noise, since same-day runs can share few cited pages:
   record several runs per question per reading and judge trends over weeks, by question.
+  Run the panel in the product UI, not the API; record model and version and
+  re-baseline after a model change; count at domain level and state the interval
+  (about ±31 points for a share read from 10 runs). The panel has a scheduled owner:
+  an unowned panel is not run (→ RP-112).
 - Measure AI retrieval separately from search rank: engines retrieve largely
   different pages than Google/Bing top results, so a ranking gain is not AI evidence
   ([research](../../.agents/skills/technical-seo/references/search-and-ai.md#independent-research)).
@@ -65,6 +78,31 @@ Use the same finding IDs on later runs; do not recommend pending work again as n
   inspect effective Search generative AI inclusion and inherited settings read-only.
   Record unavailable access, and check known reporting anomalies before attributing
   changes; never assume the existing GSC helper supports this newer report.
+- Count AI referrals as the union of `utm_source` values and assistant referrer
+  domains; it is a lower bound, since some clicks arrive without a referrer.
+
+## Diagnose by stage
+
+A page reaches a person through discovery, crawl, the page index decision, the
+site-level evaluation, impression, then click or citation; name the stage where the
+path breaks, with its evidence, before proposing a remedy (→ RP-112).
+Many important URLs in "Crawled – currently not indexed" with clean technical
+checks point to the site-level evaluation: work on page value and external signals,
+and do not propose Request Indexing, Validate fix or pruning as the remedy.
+Do not conclude that search "does not work" earlier than about six months after the
+core pages are indexed; a page outside the top 10 at about six months is reworked,
+not waited on.
+
+## Attribution
+
+Keep an action journal in the measurement log: date, unit (page, page group, site,
+off-site), action, hypothesis and the read date set in advance (→ RP-112).
+Apply page-level changes to half of a page group and keep the other half as control.
+Space site-level actions (launch, home-page or URL change, batch of new pages,
+major publication) at least 14 days apart, and make none during a core update
+rollout or an open read window.
+A wait rule whose input cannot occur in the current state is invalid: rewrite it
+before it holds a decision.
 
 ## Content and distribution research
 
@@ -89,6 +127,16 @@ profiles or merchant feeds only for applicable businesses.
 Avoid mass-produced doorway/location/question pages and purchased authority;
 identify credible directories, editorial citations or partnerships with relevance
 and an honest contribution.
+Prefer queries where the answer is the product or its data: long informational
+questions are where AI Overviews take the click.
+
+Before any submission or listing, record the link's `rel` and target URL: a
+nofollow listing counts as distribution, not as a link signal, and a target that
+redirects into an app shell is fixed first (→ RP-112). A niche newsletter or blog
+where the product is news ranks above cold outreach. Count third-party pages that
+name the product as the AI-visibility progress metric; agent registries (MCP and
+similar) give findability by name, not by task. Every number in a pitch or on the
+page it links to is checked for plausibility before outreach.
 
 ## Evidence and priority
 
@@ -139,7 +187,8 @@ Decision and rationale / supersedes ID (if any):
 ### `keyword-map.md`
 
 Maintain: cluster ID, queries/questions, language/market, intent, business relevance,
-observed search result types/source/date, AI cited sources if sampled, current or
+observed search result types/source/date, AI Overview present (observed, date),
+AI cited sources if sampled, current or
 proposed owner URL, gap and next action; merge/consolidate only with intent evidence.
 
 ### `measurement-log.md`
@@ -167,6 +216,9 @@ site has no measurable lift after a few days; mark inconclusive and set the next
 At session close verify: requested stages addressed, observations sourced, unknowns
 explicit, stable IDs updated, no pending work duplicated, selection/handoff state
 accurate, next owner/date recorded, and no unauthorized production writes.
+
+Before an audit is final, check that it names the break stage with its evidence before any remedy; every action since the last reading is in the journal with its unit, read date and, for page-level changes, its control; no wait rule depends on an input that cannot occur; each submission or listing records `rel` and target (→ RP-112).
+
 Commit the requested docs on a topic branch under target conventions; main remains
 MR-only with the repository's Tier-0 documentation review, not a five-role build
 ceremony, and report branch/commit/MR status without claiming unperformed operations.
