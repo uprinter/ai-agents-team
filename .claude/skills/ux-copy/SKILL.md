@@ -37,14 +37,10 @@ paragraphs and plain words over dense legal-brochure prose.
    server; please retry your request."
 6. **Cut hedges and filler.** "Please note that," "in order to," "we just
    wanted to let you know" — delete them; the sentence loses nothing.
-7. **A "not built yet" caveat is not a paragraph.** This team's
-   scope-integrity rule (`product-owner.md` §7,
-   `senior-software-engineer.md` "Scope Integrity") sometimes requires
-   disclosing that something isn't automatic yet, so users aren't misled —
-   that's a product decision, not a copy-length one. Keep the disclosure,
-   but say it once in a short clause; don't let honesty become an essay.
-   Whether the disclosure itself is still required is for the product
-   owner to decide, not for a copy pass to remove unilaterally.
+7. **A "not built yet" caveat is a scope defect, not a copy question.**
+   Half-built functionality ships dark (`product-owner.md` §7), so no
+   string announces a missing feature, however briefly: flag it to the
+   product owner instead of shortening it.
 
 8. **Cut text the page already says (page level; → RP-57).** The 2-second
    rule covers one string. This rule covers the total. Remove any text that
@@ -61,7 +57,7 @@ paragraphs and plain words over dense legal-brochure prose.
 - Read it aloud. Past ~2 seconds (legal text excepted), cut it.
 - Underline any word a non-technical friend wouldn't use in conversation —
   replace it or delete it.
-- Count sentences in the string. More than one → split or cut.
+- Count ideas in the string. More than one → split or cut.
 - Page check: list every block of text on the page. For each, name what it
   tells that no image, icon or other element already tells. No answer, delete it.
 - Would a user actually read this, or skim past it? If they'd skim, it's
@@ -79,15 +75,14 @@ non-technical user has to read four sentences to find "leave your email"):
 > yet, and this list is how you'd hear if they start working. One click
 > unsubscribes and deletes your address."
 
-After (same substance, same required disclosure, each string readable in
-~2 seconds):
+After (same substance minus the missing-feature caveat, each string
+readable in ~2 seconds):
 
 > Heading: "Get occasional updates"
-> Body: "A few emails a year, written by me — nothing automatic yet."
+> Body: "A few emails a year, written by me."
 > Button: "Email me updates"
 > Fine print (below, smaller): "One click to unsubscribe and delete your
 > address."
 
-The "nothing automatic yet" clause is kept (per rule 7) because it's a
-scope-integrity disclosure, not filler — it's just said once, briefly,
-instead of across three sentences.
+The clear-sky-alerts caveat is dropped, not shortened: per rule 7 a
+missing feature is not announced at all.

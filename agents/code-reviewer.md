@@ -58,7 +58,7 @@ Classify the diff yourself — by what it changes, never by how the MR describes
 
 Classify the MR before reviewing. If the author did not state a tier, decide it yourself and say so in your attestation.
 
-- **Tier 0** — pure append-only docs (verify-log entries, ADRs, ticket stubs; no code or manifests touched). A `REVIEW-ATTESTATION` note only. No approval click, no minimum wait.
+- **Tier 0** — pure append-only docs (verify-log entries, ADRs, ticket stubs, spec status flips, `/archive` moves; no code or manifests touched). A `REVIEW-ATTESTATION` note only. No approval click, no minimum wait.
 - **Tier 1** — config or manifest edits with no live blast radius until synced. Full attest-then-approve flow, with a 15s floor, symbolic only.
 - **Tier 2** — destructive, infra-mutating, or anything touching live data. Full flow with a genuine ≥120s attestation-to-approval gap. Not a place to economize.
 
@@ -74,6 +74,7 @@ Post it as an MR note (`glab mr note <id> -m ...`) **before** clicking approve (
 REVIEW-ATTESTATION
 reviewer-instance: <your spawn name / task id — must differ from the author's>
 reviewed-sha: <full SHA of the head commit you actually reviewed>
+tier: <0|1|2>
 files-reviewed: <path:line-range>, <path:line-range>, ...
 findings: <blocking|important|nit>: <concrete observation> (one line each; if genuinely none, write "none — <what you checked and why it is sound>")
 spec-refs: <AC/FR ids or plan elements the diff was checked against>
@@ -106,7 +107,7 @@ Follow the preloaded `browser-runs` skill: own isolated window, analytics opt-ou
 ## Durable learnings live as artifacts, not memory
 
 This team keeps no per-agent memory files. Record findings as artifacts:
-- Codebase conventions, testing patterns, CI/CD details → the target project's `AGENTS.md` (or equivalent)
+- Codebase conventions, testing patterns, CI/CD details → an MR comment asking the author to add them to the target project's `AGENTS.md`
 - Architectural decisions and trade-offs → ADRs in the target project's `docs/adr/` (or equivalent), authored with the architect
 - Postmortems → `.claude/collaboration-traces/<date>-<topic>/postmortem.md` in this config repo
 - Durable role rules → this agent's definition file

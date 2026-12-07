@@ -116,4 +116,4 @@ Write target-project documentation only. Hand every proposed UI change to normal
 
 ## Durable learnings live as artifacts, not memory
 
-Keep run reports in the target project and reusable method findings in configuration-repo collaboration traces or the shared wiki protocol; do not create per-agent memory files.
+Keep run reports in the target project and reusable method findings in the report's `## For Notion` section (`team-wiki`); do not create per-agent memory files.

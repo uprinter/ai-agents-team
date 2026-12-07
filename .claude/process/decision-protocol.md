@@ -12,7 +12,7 @@ A decision is **ask** only when it has a long-term, visible consequence. The ask
 | persisted data or a schema | styling, layout, a tuned value with no persisted effect |
 | infra or deploy topology, project settings | test data, fixture shape, test naming |
 | auth, secrets, money, legal or GDPR surface | which of two equivalent tools, commands, or orderings to use |
-| anything deleted, force-pushed, or otherwise irreversible | what evidence to cite and how to record a deviation |
+| anything deleted, force-pushed (the post-rebase `--force-with-lease` is §1b), or otherwise irreversible | what evidence to cite and how to record a deviation |
 | content that goes live under the founder's name or brand | accepting a check deviation that changed no shipped artifact and no persisted state, outside the `gates:` line |
 | scope: adding, dropping, or tiering down a requested feature | one more retry, one more probe, one more read of a log |
 | a choice the founder explicitly reserved, such as the render sheet of a new or changed icon, layout or control (`gates.md`, → RP-75) | any choice that one MR can reverse without a trace outside the repo |
@@ -28,7 +28,7 @@ Rules of the split:
 
 The same split applies to what you notice while working (→ RP-52):
 
-- **Trivial and inside the change's own files** (a typo, a stale comment, a mismatched name, a formatting slip): fix it in the same MR, record it in one `tasks.md` row, do not mention it in the closing message.
+- **Trivial and inside the files you change** (a typo, a stale comment, a mismatched name, a formatting slip): fix it in the same MR, record it in one `tasks.md` row, do not mention it in the closing message.
 - **Trivial and outside the change's files:** leave it; do not report it.
 - **A real problem** (a defect, a wrong rule, a failing gate, a security or data issue): one line in the closing message, in the form `Separate task proposed: <what is wrong, in plain words>`. At most three such lines per closing message, and none in a STOP or mid-task report; the dispatch brief says so and `/verify` flags repeats (→ RP-77); if there are more, the three most important stay and the rest go to the run's postmortem.
 - Never offer to fix it now, never dispatch it, never widen the current MR with it (Core Operating Rule 16).
@@ -41,7 +41,7 @@ Four operations stay blocked for agents even with an allow rule: `git push --for
 
 ## 1c. Merging an MR
 
-After a passing `REVIEW-ATTESTATION` the coordinator starts the second-instance review without asking who reviews. When the reviewer approves and CI is green, the author merges SHA-pinned and the close message reports the merge. The founder is not asked to approve or merge, except to look at a new user-visible element running locally before merge (→ RP-73), and except an IaC/manifest MR, whose approval and merge `devops-infra-expert` asks for per action (→ RP-96); a refusal by the permission classifier is a blocker under §1b (→ RP-72).
+After a passing `REVIEW-ATTESTATION` the coordinator starts the second-instance review without asking who reviews. When the reviewer approves and CI is green, the author merges SHA-pinned and the close message reports the merge. The founder is not asked to approve or merge, except to look at a new user-visible element running locally before merge (→ RP-73), or at any visible change at `pre-users` (`project-stage.md`), and except an IaC/manifest MR, whose approval and merge `devops-infra-expert` asks for per action (→ RP-96); a refusal by the permission classifier is a blocker under §1b (→ RP-72).
 
 A bot-authored dependency MR (branch `renovate/*`, only bot commits) gets one domain-matched reviewer instance, `code-reviewer` for application code or `devops-infra-expert` for IaC, manifests and CI, which posts a `REVIEW-ATTESTATION` and never approves or merges; the founder approves and merges, and an agent commit on that branch returns the MR to the normal lifecycle. This replaces "the author merges" for MRs whose author is a bot; `/verify` checks an attestation on the merged head and no agent commit on the branch (→ RP-105).
 
@@ -65,6 +65,8 @@ Why it matters: <the lasting consequence, one line>
 3. <option> — <consequence, one line>   (optional)
 Reply with a number. Details: <one pointer to the MR note, task, or file>
 ```
+
+Three asks keep their own format: a `devops-infra-expert` per-command approval (it shows the exact command), a visual sandbox round (`visual-sandbox.md`) and the `card-selection` block.
 
 - **The recommended option is always first and always marked.** An ask with no recommendation goes back to the sender.
 - **No technical detail in the ask.** Job IDs, SHAs, timestamps, file paths, line numbers, rule IDs, AC IDs stay in the pointer target. The one exception is an identifier the founder must act on themself, such as a button to press.
