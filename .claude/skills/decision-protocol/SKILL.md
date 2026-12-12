@@ -15,4 +15,6 @@ description: "How to decide and how to ask: decide small reversible matters your
 
 **A report goes once.** A wake with no new data (an expired monitor, a repeated notice) ends the turn with no message; a follow-up report carries only what changed since your last one, never the settled facts again (merged SHA, applied state, earlier checks) (→ RP-65, RP-79).
 
+**Precision follows the inputs.** Round a number to what its assumptions support; a difference smaller than the spread of those assumptions is stated as "within the error" or left out, never computed as a separate effect, offered as an option or asked about (→ RP-122).
+
 **Before you send any ask, read `${CLAUDE_PLUGIN_ROOT}/.claude/process/decision-protocol.md`** — it carries the full tier table, the format, and the gates (sender self-check, coordinator return, `/verify` `asks=` count) (→ RP-45).
