@@ -76,7 +76,7 @@ Three asks keep their own format: a `devops-infra-expert` per-command approval (
 
 ## 3. Gates
 
-- **Sender self-check** before every ask: Tier B by the table? Eight lines or fewer? Recommended option first? No technical detail outside the pointer? One decision? If any answer is no, fix it or decide it yourself.
+- **Sender self-check** before every ask: Tier B by the table? Eight lines or fewer? Recommended option first? No technical detail outside the pointer? One decision? Do the options differ by more than the error of their assumptions (→ RP-122)? If any answer is no, fix it or decide it yourself.
 - **Coordinator** returns a teammate's ask that fails the self-check, or that puts a permission block to the founder as options, to the teammate instead of relaying it, and records a Tier A decision it finds asked as a process finding in the run's postmortem.
 - **Review-fix pushes** are listed with their SHAs in the `/verify` closure entry; a fix commit that touches a file outside the MR needed its own approval.
 - **`/verify`** records every Tier B ask of the feature in the closure entry as `asks=<n>`; a `/verify` entry whose evidence shows the founder was asked a Tier A matter is a process finding and appends the compact feedback row of `harness-quality-loop.md`.
