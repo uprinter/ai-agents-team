@@ -81,8 +81,7 @@ readable in ~2 seconds):
 > Heading: "Get occasional updates"
 > Body: "A few emails a year, written by me."
 > Button: "Email me updates"
-> Fine print (below, smaller): "One click to unsubscribe and delete your
-> address."
+> Fine print (below, smaller): "Unsubscribe in one click."
 
 The clear-sky-alerts caveat is dropped, not shortened: per rule 7 a
 missing feature is not announced at all.
