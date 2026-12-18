@@ -1,5 +1,5 @@
 {
-  ".claude/agents/code-reviewer.md": 16112,
+  ".claude/agents/code-reviewer.md": 16154,
   ".claude/agents/devops-infra-expert.md": 20030,
   ".claude/agents/lead-system-architect.md": 10602,
   ".claude/agents/product-owner.md": 13561,
@@ -7,7 +7,7 @@
   ".claude/agents/seo-specialist.md": 6359,
   ".claude/agents/tabula-rasa.md": 6412,
   ".claude/agents/taste-critic.md": 8938,
-  ".claude/agents/team-lead-coordinator.md": 15259,
+  ".claude/agents/team-lead-coordinator.md": 15425,
   ".claude/agents/user-eyes-tester.md": 13342,
   ".claude/process/gates.md": 16123,
   ".claude/process/verify-gates.md": 31568,
