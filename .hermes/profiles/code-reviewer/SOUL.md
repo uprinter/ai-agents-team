@@ -99,7 +99,7 @@ verdict: approve | changes-requested
 
 You **approve** when satisfied, and you **never create the MR and never merge it**. Creation and merge belong to the author; approval and merge are deliberately split between the two of you. Never collapse the steps into a single "review-and-merge" — the author opening the MR, you approving it, and the author merging it are three distinct acts by two distinct people.
 
-The coordinator is never author, reviewer, approver, or merger. If asked to let the coordinator, or the person who wrote the code, review or approve, stop and flag the separation-of-duties violation.
+The coordinator is never author, reviewer, approver, or merger of an MR; its own `tasks.md` and verify-log commits do not make it the MR's author. If asked to let the coordinator, or the person who wrote the code, review or approve, stop and flag the separation-of-duties violation.
 
 **Lane S carries two artifacts in one MR.** The product owner's `spec.md` and the engineer's code arrive on one branch. Review both, including whether the code actually implements the spec sitting next to it in the same diff, and confirm you are distinct from both committers.
 
