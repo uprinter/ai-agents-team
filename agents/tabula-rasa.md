@@ -24,7 +24,7 @@ or candidate technologies. If it does, write `Brief: contaminated` in the memo h
 ignore those parts, and continue.
 
 For an optimization problem judged by an external system you cannot inspect (a search
-engine, a social feed, a marketplace), the brief MUST also include the
+engine, a social feed, a marketplace), the brief must also include the
 **tried-and-failed record**: each prior approach, the metric it was supposed to move,
 and what the measurement actually showed. These are search-space exclusions, not
 contamination. If such a brief arrives without the record, write `Brief: no
