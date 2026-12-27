@@ -48,6 +48,21 @@ Definitions: `.claude/skills/sdd-workflow/SKILL.md`; S template in `product-owne
 
 Rule: `team-lead-coordinator.md` Core Operating Rule 12. Format and worked example: `.claude/process/verify-log.md`.
 
+## Choosing a model and effort (added 2026-12-28)
+
+Starting points for a new session or a new agent's frontmatter. An existing agent keeps the `model` and `effort` in its file.
+
+| Work | Model | Effort |
+|---|---|---|
+| Edits and feature work | `opus` | `medium` |
+| Quick dialogue where a person reads each reply | `sonnet` | `low`; `medium` when the model must check its own work |
+| Judging or building visuals: screenshots, 3D | `opus` | the model's default |
+| A main session that runs for hours unattended or directs many agents | `fable` | the model's default |
+
+- Write the alias, not a version. On 2026-12-28 the aliases mean Opus 5.6, Sonnet 5.6 and Fable 5.2; check the [model matrix](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) and [effort levels](https://platform.claude.com/docs/en/build-with-claude/effort) before relying on a version.
+- When you move a prompt to a newer model, run the same tasks on the old and the new model and compare results and cost. For an agent definition, use the golden set in `fold-in-review.md`. Retest effort too: one level gives a different amount of thinking on each model.
+- Codex models are set per profile in `PROFILE_CONFIG` (`.codex/sync-agents.py`).
+
 ## Editing agent definitions
 
 - Frontmatter `name` must match the filename stem. Renaming an agent means renaming the file and updating references in `team-lead-coordinator.md` (which maps roles → `subagent_type`).
