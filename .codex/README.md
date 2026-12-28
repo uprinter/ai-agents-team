@@ -53,8 +53,13 @@ permission or keyring handling is needed.
 
 | Claude model | Codex mapping |
 | --- | --- |
-| `opus` | `gpt-5.6-sol` at the role's configured effort |
-| `sonnet` | `gpt-5.6-sol` at the role's configured effort |
+| `opus` | `gpt-6-luna` at the role's configured effort |
+| `sonnet` | `gpt-6-luna` at the role's configured effort |
+| Exceptions: `taste-critic`, `user-eyes-tester` | `gpt-5.6-luna` at the role's configured effort |
+
+OpenAI's [model page](https://learn.chatgpt.com/docs/models) points ChatGPT Free and Go plans to
+`gpt-6-luna` and Plus and higher plans to `gpt-6.2-sol`. The profiles use the model that needs no
+Plus plan; to change it, edit `PROFILE_CONFIG` in `sync-agents.py` and regenerate.
 
 Open Codex in this repository and ask it to spawn a named agent, or ask for
 `team-lead-coordinator` when the work needs multi-role delivery coordination.
